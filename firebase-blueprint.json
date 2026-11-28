@@ -1,0 +1,338 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile, authentication metadata, and emergency contacts",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier matching the Firebase Auth UID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "User ID alias matching Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User primary email address"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the user or patient"
+        },
+        "photo": {
+          "type": "string",
+          "description": "URL to user profile photograph"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL to user profile photograph alias"
+        },
+        "emergencyContacts": {
+          "type": "string",
+          "description": "Serialized or embedded list of emergency contacts"
+        },
+        "role": {
+          "type": "string",
+          "description": "User account role"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Account registration timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last profile update timestamp"
+        }
+      },
+      "required": ["id", "email", "name"]
+    },
+    "EmergencyContact": {
+      "title": "EmergencyContact",
+      "description": "Emergency proxy, next of kin, or clinical contact",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique contact ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Patient user ID owning this contact"
+        },
+        "name": {
+          "type": "string",
+          "description": "Contact full name"
+        },
+        "role": {
+          "type": "string",
+          "description": "Relationship or medical role"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Telephone or emergency hotline"
+        },
+        "type": {
+          "type": "string",
+          "description": "Contact urgency category: primary, next-of-kin, or immediate"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Contact avatar image URL"
+        },
+        "photoAlt": {
+          "type": "string",
+          "description": "Accessible description of avatar"
+        }
+      },
+      "required": ["id", "name", "phone", "role"]
+    },
+    "ClinicalProfile": {
+      "title": "ClinicalProfile",
+      "description": "Clinical baseline and patient demographic records",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "User ID owning this clinical baseline"
+        },
+        "name": {
+          "type": "string",
+          "description": "Patient display name"
+        },
+        "id": {
+          "type": "string",
+          "description": "Medical record ID"
+        },
+        "email": {
+          "type": "string",
+          "description": "Patient contact email"
+        },
+        "photo": {
+          "type": "string",
+          "description": "Patient photo URL"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Patient photo URL alias"
+        },
+        "age": {
+          "type": "number",
+          "description": "Patient age in years"
+        },
+        "bloodType": {
+          "type": "string",
+          "description": "ABO blood group and Rh factor"
+        },
+        "patchModel": {
+          "type": "string",
+          "description": "Telemetry sensor model hardware status"
+        },
+        "batteryPercent": {
+          "type": "number",
+          "description": "Current sensor hardware battery state"
+        },
+        "restingHrBaseline": {
+          "type": "number",
+          "description": "Resting heart rate baseline in BPM"
+        },
+        "allergies": {
+          "type": "string",
+          "description": "Documented pharmaceutical or environmental allergies"
+        },
+        "documentedConditions": {
+          "type": "string",
+          "description": "Chronic medical conditions list"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last profile update timestamp"
+        }
+      },
+      "required": ["userId", "name"]
+    },
+    "HealthReading": {
+      "title": "HealthReading",
+      "description": "Point-in-time telemetry vital signs observation",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique reading record ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner user identifier"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Formatted local timestamp of measurement"
+        },
+        "dateStr": {
+          "type": "string",
+          "description": "Date label for history aggregation"
+        },
+        "pulse": {
+          "type": "number",
+          "description": "Pulse rate in beats per minute (BPM)"
+        },
+        "spo2": {
+          "type": "number",
+          "description": "Peripheral capillary oxygen saturation percentage"
+        },
+        "temp": {
+          "type": "number",
+          "description": "Core body temperature in Fahrenheit"
+        },
+        "bpSys": {
+          "type": "number",
+          "description": "Systolic blood pressure in mmHg"
+        },
+        "bpDia": {
+          "type": "number",
+          "description": "Diastolic blood pressure in mmHg"
+        },
+        "type": {
+          "type": "string",
+          "description": "Reading capture category"
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Whether this data point is simulated demo telemetry"
+        },
+        "source": {
+          "type": "string",
+          "description": "Data provenance: simulated, bluetooth_ble, or manual_entry"
+        }
+      },
+      "required": ["id", "userId", "pulse", "spo2", "isDemo", "source"]
+    },
+    "TriageThresholds": {
+      "title": "TriageThresholds",
+      "description": "Configurable safety alert ceiling and floor parameters",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Target patient user identifier"
+        },
+        "tachycardia": {
+          "type": "number",
+          "description": "High heart rate alarm threshold in BPM"
+        },
+        "bradycardia": {
+          "type": "number",
+          "description": "Low heart rate alarm threshold in BPM"
+        },
+        "hypoxia": {
+          "type": "number",
+          "description": "Low oxygen alarm threshold in percent"
+        },
+        "highFever": {
+          "type": "number",
+          "description": "Elevated pyrexia alarm threshold in Fahrenheit"
+        }
+      },
+      "required": ["userId", "tachycardia", "bradycardia", "hypoxia", "highFever"]
+    },
+    "AlertLog": {
+      "title": "AlertLog",
+      "description": "Triage threshold violation or SOS panic event",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique alert incident identifier"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Patient user identifier"
+        },
+        "title": {
+          "type": "string",
+          "description": "Clinical summary or warning headline"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Event occurrence time"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed physiological violation context"
+        },
+        "status": {
+          "type": "string",
+          "description": "Triage resolution status"
+        },
+        "isTriggeredAlert": {
+          "type": "boolean",
+          "description": "Whether an alarm sound/push was generated"
+        }
+      },
+      "required": ["id", "userId", "title"]
+    },
+    "DiagnosticsRecord": {
+      "title": "DiagnosticsRecord",
+      "description": "End-to-end telemetry and database latency probe benchmark document",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique probe execution identifier"
+        },
+        "probe": {
+          "type": "string",
+          "description": "Type of diagnostic probe performed"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "ISO timestamp when benchmark record was generated"
+        },
+        "epochMs": {
+          "type": "number",
+          "description": "Client millisecond timestamp at initiation"
+        },
+        "appletId": {
+          "type": "string",
+          "description": "AI Studio application instance identifier"
+        },
+        "clientUserAgent": {
+          "type": "string",
+          "description": "Device platform environment"
+        }
+      },
+      "required": ["id", "probe", "timestamp", "epochMs"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Authenticated user profile documents containing name, email, photo, and emergency contacts"
+    },
+    "/users/{userId}/readings/{readingId}": {
+      "schema": "HealthReading",
+      "description": "Continuous telemetry vital sign historical entries under user ID"
+    },
+    "/users/{userId}/emergencyContacts/{contactId}": {
+      "schema": "EmergencyContact",
+      "description": "Granular emergency contacts subcollection under user ID"
+    },
+    "/users/{userId}/thresholds/current": {
+      "schema": "TriageThresholds",
+      "description": "Configurable ambulatory alert thresholds under user ID"
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": "AlertLog",
+      "description": "Clinical triage alarms and SOS panic notifications under user ID"
+    },
+    "/profiles/{userId}": {
+      "schema": "ClinicalProfile",
+      "description": "User clinical baseline records under user ID"
+    },
+    "/diagnostics/{diagnosticId}": {
+      "schema": "DiagnosticsRecord",
+      "description": "Diagnostics latency probe verification documents"
+    }
+  }
+}
